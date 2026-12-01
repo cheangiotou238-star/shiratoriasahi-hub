@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Animetrics by Shiratori Asahi — global anime & J-POP streaming data intelligence and creator acoustic breakdowns.">
+<meta name="theme-color" content="#0B0F19">
+<link rel="icon" type="image/png" href="logo.png">
+<title>Animetrics by Shiratori Asahi | Global Anime &amp; J-POP Streaming Data &amp; Acoustic Blog</title>
+<style>
+  :root {
+    --bg: #0B0F19;
+    --card: #111827;
+    --card-2: #161F33;
+    --ink: #F1F5F9;
+    --ink-soft: #94A3B8;
+    --coral: #FF4D6D;
+    --cyan: #00F5D4;
+    --blue: #38BDF8;
+    --line: rgba(148,163,184,0.16);
+    --line-soft: rgba(148,163,184,0.10);
+    --radius: 18px;
+    --mono: "SFMono-Regular","Cascadia Code","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+  .container { max-width:1120px; margin:0 auto; padding:0 24px; }
+  section { scroll-margin-top:84px; }
+
+  header { border-bottom:1px solid var(--line-soft); background:rgba(11,15,25,0.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); position:sticky; top:0; z-index:60; }
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+  .logo { width:42px; height:42px; border-radius:11px; object-fit:cover; border:1px solid rgba(56,189,248,0.4); background:var(--card); box-shadow:0 0 14px rgba(56,189,248,0.15); }
+  .brand-text { display:flex; flex-direction:column; line-height:1.15; }
+  .brand-name { font-weight:800; font-size:16px; letter-spacing:0.02em; }
+  .brand-name .accent { color:var(--cyan); }
+  .brand-sub { font-size:11px; color:var(--ink-soft); letter-spacing:0.08em; text-transform:uppercase; }
+  .nav-links { display:flex; align-items:center; gap:22px; }
+  .nav-link { color:var(--ink-soft); text-decoration:none; font-size:14.5px; font-weight:500; transition:color .2s; }
+  .nav-link:hover { color:var(--ink); }
+  .nav-link.ext::after { content:" ↗"; color:var(--blue); }
+  .btn-follow { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#FF4D6D,#38BDF8); color:#0B0F19; font-weight:700; font-size:13.5px; padding:9px 16px; border-radius:999px; text-decoration:none; box-shadow:0 0 18px rgba(255,77,109,0.28); transition:transform .2s,box-shadow .2s; }
+  .btn-follow:hover { transform:translateY(-1px); box-shadow:0 0 26px rgba(56,189,248,0.4); }
+  .hero { padding:72px 0 40px; position:relative; }
+  .hero::before { content:""; position:absolute; inset:-120px -200px auto -200px; height:420px; background:radial-gradient(60% 100% at 20% 0%, rgba(56,189,248,0.14), transparent 60%), radial-gradient(50% 90% at 80% 0%, rgba(255,77,109,0.12), transparent 60%), radial-gradient(40% 80% at 55% 0%, rgba(0,245,212,0.08), transparent 60%); pointer-events:none; }
+  .hero-inner { position:relative; z-index:1; }
+  .eyebrow { display:inline-flex; align-items:center; gap:12px; font-family:var(--mono); font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--cyan); font-weight:600; margin-bottom:20px; }
+  .eyebrow::before { content:""; width:30px; height:2px; background:linear-gradient(90deg,var(--cyan),var(--blue)); border-radius:2px; }
+  .hero h1 { font-size:clamp(32px,5.6vw,58px); line-height:1.1; font-weight:800; letter-spacing:-0.02em; max-width:22ch; }
+  .hero h1 em { font-style:normal; background:linear-gradient(90deg,var(--coral),var(--blue)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero .subtitle { margin-top:20px; font-size:clamp(16px,2vw,19px); color:var(--ink-soft); max-width:62ch; }
+  .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:999px; font-weight:600; font-size:14px; text-decoration:none; transition:transform .2s,box-shadow .2s,background .2s; }
+  .btn:hover { transform:translateY(-1px); }
+  .btn-coral { background:var(--coral); color:#fff; box-shadow:0 0 20px rgba(255,77,109,0.3); }
+  .btn-ghost { border:1px solid var(--line); color:var(--ink); background:rgba(17,24,39,0.6); }
+
+  .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:48px; }
+  .metric { background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:24px 22px; position:relative; overflow:hidden; transition:transform .25s,border-color .25s; }
+  .metric::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--coral),var(--blue)); opacity:0.85; }
+  .metric:hover { transform:translateY(-4px); border-color:var(--line); }
+  .metric-value { font-family:var(--mono); font-size:clamp(26px,3.4vw,36px); font-weight:800; letter-spacing:-0.02em; line-height:1; }
+  .coral { color:var(--coral); }
+  .cyan { color:var(--cyan); }
+  .blue { color:var(--blue); }
+  .metric-label { margin-top:10px; font-size:13px; font-weight:700; letter-spacing:0.02em; color:var(--ink); }
+  .metric-desc { margin-top:8px; font-size:13px; color:var(--ink-soft); }
+
+  .section { padding:64px 0 8px; }
+  .section-head { margin-bottom:32px; }
+  .section-head h2 { font-size:clamp(24px,3.6vw,36px); font-weight:800; letter-spacing:-0.01em; }
+  .section-head .sub { color:var(--ink-soft); margin-top:10px; font-size:15.5px; max-width:66ch; }
+
+  .listen { display:grid; grid-template-columns:1fr 340px; gap:24px; align-items:stretch; background:linear-gradient(160deg,#111827 0%,#161F33 100%); border:1px solid var(--line-soft); border-radius:var(--radius); padding:28px; }
+  .listen-copy h3 { font-size:22px; font-weight:800; }
+  .listen-copy p { color:var(--ink-soft); margin-top:10px; font-size:14.5px; }
+  .listen-copy .btn { margin-top:18px; }
+  .spotify-frame { border-radius:12px; overflow:hidden; border:1px solid var(--line-soft); background:#0B0F19; }
+  .spotify-frame iframe { width:100%; height:352px; border:0; display:block; }
+  .filterbar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:28px; }
+  .filter-btn { border:1px solid var(--line-soft); background:var(--card); color:var(--ink-soft); font-size:13.5px; font-weight:600; padding:8px 16px; border-radius:999px; cursor:pointer; transition:all .2s; font-family:inherit; }
+  .filter-btn:hover { color:var(--ink); border-color:var(--line); }
+  .filter-btn.active { background:linear-gradient(135deg,rgba(255,77,109,0.18),rgba(56,189,248,0.18)); color:var(--ink); border-color:var(--blue); box-shadow:0 0 14px rgba(56,189,248,0.15); }
+
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); padding:26px; position:relative; overflow:hidden; transition:transform .25s,border-color .25s,box-shadow .25s; }
+  .card:hover { transform:translateY(-3px); border-color:rgba(56,189,248,0.5); box-shadow:0 0 0 1px rgba(56,189,248,0.18),0 0 28px rgba(56,189,248,0.10),0 16px 34px rgba(0,0,0,0.4); }
+  .card.feature { grid-column:1 / -1; }
+  .card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+  .badge { font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:700; padding:5px 11px; border-radius:999px; }
+  .badge.data { background:rgba(56,189,248,0.14); color:var(--blue); border:1px solid rgba(56,189,248,0.4); }
+  .badge.blog { background:rgba(0,245,212,0.12); color:var(--cyan); border:1px solid rgba(0,245,212,0.4); }
+  .badge.soon { background:rgba(255,77,109,0.12); color:var(--coral); border:1px solid rgba(255,77,109,0.4); }
+  .card h3 { font-size:20px; font-weight:800; line-height:1.3; margin-bottom:10px; color:var(--ink); }
+  .card p { color:var(--ink-soft); font-size:14.5px; }
+  .meta { font-family:var(--mono); font-size:12px; color:var(--ink-soft); letter-spacing:0.04em; margin-bottom:12px; }
+  .card-link { color:var(--cyan); text-decoration:none; font-weight:700; font-size:14px; display:inline-flex; align-items:center; gap:6px; margin-top:16px; transition:color .2s; }
+  .card-link:hover { color:var(--blue); }
+
+  .media { position:relative; border-radius:12px; overflow:hidden; background:#05070D; aspect-ratio:16 / 9; border:1px solid var(--line-soft); margin-bottom:20px; }
+  .media img { width:100%; height:100%; object-fit:cover; display:block; }
+  .media-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; color:var(--ink-soft); padding:20px; background:radial-gradient(80% 80% at 50% 30%,rgba(56,189,248,0.12),transparent),linear-gradient(160deg,#0B0F19,#161F33); }
+  .media-fallback .icon { font-size:34px; }
+  .media-tag { position:absolute; top:14px; left:14px; z-index:2; background:rgba(11,15,25,0.8); backdrop-filter:blur(6px); border:1px solid var(--line); color:var(--ink); font-family:var(--mono); font-size:11px; padding:5px 10px; border-radius:999px; letter-spacing:0.06em; }
+
+  .table-wrap { overflow-x:auto; margin-top:18px; border:1px solid var(--line-soft); border-radius:12px; }
+  table { width:100%; border-collapse:collapse; min-width:620px; }
+  thead th { text-align:left; font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); padding:14px 16px; border-bottom:1px solid var(--line-soft); background:rgba(22,31,51,0.5); }
+  tbody td { padding:14px 16px; border-bottom:1px solid var(--line-soft); font-size:14px; vertical-align:top; }
+  tbody tr:last-child td { border-bottom:0; }
+  tbody tr:hover { background:rgba(56,189,248,0.05); }
+  .jp { color:var(--ink-soft); font-size:12.5px; display:block; margin-top:2px; }
+  .track-name { font-weight:700; color:var(--ink); }
+  .speed { font-family:var(--mono); font-weight:700; color:var(--coral); white-space:nowrap; }
+  .days { font-family:var(--mono); font-weight:700; color:var(--cyan); white-space:nowrap; }
+
+  .chip { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .chip span { font-family:var(--mono); font-size:12px; color:var(--cyan); background:rgba(0,245,212,0.08); border:1px solid rgba(0,245,212,0.25); padding:4px 10px; border-radius:999px; }
+  footer { border-top:1px solid var(--line-soft); margin-top:72px; padding:40px 0 52px; }
+  .footer-inner { display:flex; flex-direction:column; gap:20px; }
+  .footer-brand { display:flex; align-items:center; gap:12px; }
+  .footer-brand img { width:34px; height:34px; border-radius:9px; border:1px solid rgba(56,189,248,0.4); }
+  .footer-sources { font-family:var(--mono); font-size:12px; color:var(--ink-soft); line-height:1.8; max-width:80ch; }
+  .footer-sources strong { color:var(--ink); font-weight:700; }
+  .footer-meta { display:flex; flex-wrap:wrap; align-items:center; gap:14px; font-size:13px; color:var(--ink-soft); }
+  .footer-meta a { color:var(--cyan); text-decoration:none; font-weight:600; }
+  .footer-meta a:hover { color:var(--blue); }
+  .sep { width:1px; height:14px; background:var(--line); }
+  .location-tag { font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue); background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); padding:5px 11px; border-radius:999px; }
+  .hidden { display:none !important; }
+
+  @media (max-width:900px) {
+    .metrics { grid-template-columns:repeat(2,1fr); }
+    .listen { grid-template-columns:1fr; }
+    .nav-links .nav-link { display:none; }
+  }
+  @media (max-width:640px) {
+    .grid { grid-template-columns:1fr; }
+    .metrics { grid-template-columns:1fr; }
+    .hero { padding:48px 0 24px; }
+    .nav { padding:12px 0; }
+    .brand-sub { display:none; }
+    .card { padding:22px; }
+    .listen { padding:20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#">
+      <img class="logo" src="logo.png" alt="Animetrics by Shiratori Asahi" width="42" height="42">
+      <span class="brand-text">
+        <span class="brand-name">Animetrics<span class="accent">.</span></span>
+        <span class="brand-sub">by Shiratori Asahi</span>
+      </span>
+    </a>
+    <nav class="nav-links">
+      <a class="nav-link" href="#data">Data Analytics</a>
+      <a class="nav-link" href="#blog">Acoustic Blog</a>
+      <a class="nav-link ext" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Original Music</a>
+      <a class="btn-follow" href="https://x.com/JPopMetrics" target="_blank" rel="noopener noreferrer">Follow @JPopMetrics</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Global Anime &amp; J-POP Streaming Data</span>
+      <h1>Decoding How <em>Anime OSTs &amp; J-POP</em> Conquer Global Streaming Charts</h1>
+      <p class="subtitle">Data-driven intelligence on the songs, structures, and sound design behind anime's global streaming takeover — paired with first-principles acoustic breakdowns from a working creator.</p>
+      <div class="hero-actions">
+        <a class="btn btn-coral" href="#data">Explore the Data</a>
+        <a class="btn btn-ghost" href="#blog">Read the Acoustic Blog</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value coral">13.7×</div>
+        <div class="metric-label">Faster to 100M</div>
+        <p class="metric-desc">Anime OSTs now cross 100M Spotify plays up to 13.7× faster than the 2019 Gurenge baseline (480d → 35d).</p>
+      </div>
+      <div class="metric">
+        <div class="metric-value blue">65–82%</div>
+        <div class="metric-label">Overseas Stream Share</div>
+        <p class="metric-desc">Japan-born hits are now majority-streamed outside Japan — a structural shift in global demand.</p>
+      </div>
+      <div class="metric">
+        <div class="metric-value cyan">&lt; 15 Sec</div>
+        <div class="metric-label">Chorus Entry Benchmark</div>
+        <p class="metric-desc">Top-charting anime hooks land the chorus inside the first 15 seconds to clear modern skip thresholds.</p>
+      </div>
+      <div class="metric">
+        <div class="metric-value coral">Phase 2</div>
+        <div class="metric-label">YouTube Lab</div>
+        <p class="metric-desc">Animetrics Video Essays — a dedicated data-viz lab, fully independent from all existing channels.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="listen">
+    <div class="listen">
+      <div class="listen-copy">
+        <span class="eyebrow">Curated · 80/20</span>
+        <h3>Animetrics 80/20 Playlist</h3>
+        <p>The 20% of anime OSTs &amp; J-POP tracks driving 80% of the global conversation — a living Spotify playlist synced to the data below.</p>
+        <a class="btn btn-coral" href="https://open.spotify.com/artist/5poANKBljVxYndPxYXeN4n" target="_blank" rel="noopener noreferrer">Open Artist on Spotify ↗</a>
+      </div>
+      <div class="spotify-frame">
+        <iframe src="https://open.spotify.com/embed/playlist/5NTYMw0E3vs5pAqzSuJ8Ra?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowtransparency="true" allow="encrypted-media" loading="lazy" title="Animetrics 80/20 curated Spotify playlist"></iframe>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="data">
+    <div class="section-head">
+      <span class="eyebrow">Data Analytics</span>
+      <h2>Insights &amp; Reports</h2>
+      <p class="sub">Every number below is traced to first-party official charts — Spotify Charts, Billboard Japan, Oricon, and YouTube Music Charts. Filter by track.</p>
+    </div>
+    <div class="filterbar" role="group" aria-label="Filter insights">
+      <button class="filter-btn active" data-filter="all" type="button">All Insights</button>
+      <button class="filter-btn" data-filter="data" type="button">Global vs. Japan Data</button>
+      <button class="filter-btn" data-filter="blog" type="button">Acoustic Blog</button>
+    </div>
+    <div class="grid">
+      <article class="card feature filterable" data-category="data">
+        <div class="card-top">
+          <span class="badge data">Flagship Report</span>
+          <span class="meta">Spotify Charts · Updated</span>
+        </div>
+        <h3>The 100M Spotify Club: How Anime OSTs Compressed Breakout Speed by 13×</h3>
+        <p>From Gurenge's ~480-day climb in 2019 to Idol's 35-day sprint, anime soundtracks have rewritten the physics of global breakout velocity.</p>
+        <!-- 16:9 media slot: swap the <img> below for a YouTube 16:9 <iframe> to publish the video essay -->
+        <div class="media">
+          <span class="media-tag">16:9 · YouTube-ready</span>
+          <img src="chart-100m-club.png" alt="The 100M Spotify Club — anime OST breakout speed comparison" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="media-fallback" style="display:none;">
+            <span class="icon">📈</span>
+            <span>chart-100m-club.png — drop the 16:9 chart into this folder, or swap in a YouTube embed.</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Track</th><th>Days to 100M</th><th>Speed vs. Gurenge</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td><span class="track-name">Idol</span> — YOASOBI<span class="jp">アイドル · 【推しの子】</span></td><td class="days">35 days</td><td class="speed">13.7×</td></tr>
+              <tr><td>02</td><td><span class="track-name">Bling-Bang-Bang-Born</span> — Creepy Nuts<span class="jp">ブリン・バン・バン・ボーン · マッシュル</span></td><td class="days">39 days</td><td class="speed">12.3×</td></tr>
+              <tr><td>03</td><td><span class="track-name">KICK BACK</span> — Kenshi Yonezu<span class="jp">キックバック · チェンソーマン</span></td><td class="days">67 days</td><td class="speed">7.2×</td></tr>
+              <tr><td>04</td><td><span class="track-name">Kaikai Kitan</span> — Eve<span class="jp">廻廻奇譚 · 呪術廻戦</span></td><td class="days">~215 days</td><td class="speed">2.2×</td></tr>
+              <tr><td>05</td><td><span class="track-name">Yoru ni Kakeru</span> — YOASOBI<span class="jp">夜に駆ける</span></td><td class="days">~280 days</td><td class="speed">1.7×</td></tr>
+              <tr><td>06</td><td><span class="track-name">Gurenge</span> — LiSA<span class="jp">紅蓮華 · 鬼滅の刃</span></td><td class="days">~480 days</td><td class="speed">1.0× baseline</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card filterable" data-category="data">
+        <div class="card-top"><span class="badge data">Global vs. Japan</span></div>
+        <h3>Cross-Market Stream Share: The Overseas Majority</h3>
+        <p class="meta">Billboard Japan · Global Japan Songs Excl. Japan</p>
+        <p>Japan-born chart hits now draw 65%–82% of their streams from outside Japan — tracked via Billboard Japan's Global Japan Songs Excl. Japan and Oricon Weekly Streaming Rankings. Domestic fandom is no longer the ceiling; the global long tail is the floor.</p>
+      </article>
+
+      <article class="card filterable" data-category="data">
+        <div class="card-top"><span class="badge soon">Phase 2 · Coming Soon</span></div>
+        <h3>Animetrics Video Essays</h3>
+        <p>A Phase 2 YouTube lab for animated data storytelling — breakout curves, stream-share maps, and acoustic breakdowns rendered as video. Fully independent from all existing channels.</p>
+        <div class="chip"><span>data-viz</span><span>video essays</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="blog">
+    <div class="section-head">
+      <span class="eyebrow">Acoustic Blog</span>
+      <h2>Creator Breakdowns</h2>
+      <p class="sub">First-principles acoustic teardowns of the songs — including original singles streaming on the artist page.</p>
+    </div>
+    <div class="grid">
+      <article class="card filterable" data-category="blog">
+        <div class="card-top"><span class="badge blog">Acoustic Blog</span></div>
+        <h3>The Acoustic Anatomy of 《残りの命を君に》</h3>
+        <p class="meta">Sound design · First principles</p>
+        <p>How silence, stereo width, and a restrained low-end build a pocket for the vocal — a creator-side teardown of the original single 《残りの命を君に》, now streaming on the artist page.</p>
+        <div class="chip"><span>残りの命を君に</span><span>vocal space</span></div>
+        <a class="card-link" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Stream on music.shiratoriasahi.com ↗</a>
+      </article>
+      <article class="card filterable" data-category="blog">
+        <div class="card-top"><span class="badge blog">Acoustic Blog</span></div>
+        <h3>《One Day Two Days》 &amp; 《二人だけの地図》: Two Maps of Melodic Minimalism</h3>
+        <p class="meta">Arrangement · Hook design</p>
+        <p>Two originals, two opposite approaches to a hook — sparse drums versus a widening harmony map — analyzed against the &lt; 15 Sec chorus benchmark.</p>
+        <div class="chip"><span>One Day Two Days</span><span>二人だけの地図</span></div>
+        <a class="card-link" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Stream on music.shiratoriasahi.com ↗</a>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Animetrics by Shiratori Asahi" width="34" height="34">
+      <span class="brand-name">Animetrics<span class="accent">.</span> by Shiratori Asahi</span>
+    </div>
+    <div class="footer-sources">
+      <strong>Official data sources:</strong> Spotify Charts · Billboard Japan (Hot 100 / Global Japan Songs Excl. Japan) · Oricon Weekly Streaming Rankings · YouTube Music Charts
+    </div>
+    <div class="footer-meta">
+      <span class="location-tag">Location: Global Archives</span>
+      <span class="sep"></span>
+      <span>© 2026 Animetrics by Shiratori Asahi</span>
+      <a href="https://x.com/JPopMetrics" target="_blank" rel="noopener noreferrer">@JPopMetrics</a>
+      <a href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Original Music ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.filter-btn');
+  var items = document.querySelectorAll('.filterable');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var f = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      items.forEach(function (it) {
+        var cat = it.getAttribute('data-category');
+        it.classList.toggle('hidden', f !== 'all' && cat !== f);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
