@@ -23,25 +23,29 @@
     --mono: "SFMono-Regular","Cascadia Code","JetBrains Mono",Consolas,"Liberation Mono",monospace;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
+  html { scroll-behavior:smooth; overflow-x:hidden; }
   body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
   .container { max-width:1120px; margin:0 auto; padding:0 24px; }
   section { scroll-margin-top:84px; }
 
   header { border-bottom:1px solid var(--line-soft); background:rgba(11,15,25,0.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); position:sticky; top:0; z-index:60; }
-  .nav { display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:16px; }
+  .nav { display:flex; align-items:center; gap:16px; padding:14px 0; }
   .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
   .logo { width:42px; height:42px; border-radius:11px; object-fit:cover; border:1px solid rgba(56,189,248,0.4); background:var(--card); box-shadow:0 0 14px rgba(56,189,248,0.15); }
   .brand-text { display:flex; flex-direction:column; line-height:1.15; }
   .brand-name { font-weight:800; font-size:16px; letter-spacing:0.02em; }
   .brand-name .accent { color:var(--cyan); }
   .brand-sub { font-size:11px; color:var(--ink-soft); letter-spacing:0.08em; text-transform:uppercase; }
-  .nav-links { display:flex; align-items:center; gap:22px; }
+  .nav-links { display:flex; align-items:center; gap:22px; margin-left:auto; }
   .nav-link { color:var(--ink-soft); text-decoration:none; font-size:14.5px; font-weight:500; transition:color .2s; }
   .nav-link:hover { color:var(--ink); }
   .nav-link.ext::after { content:" ↗"; color:var(--blue); }
   .btn-follow { display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#FF4D6D,#38BDF8); color:#0B0F19; font-weight:700; font-size:13.5px; padding:9px 16px; border-radius:999px; text-decoration:none; box-shadow:0 0 18px rgba(255,77,109,0.28); transition:transform .2s,box-shadow .2s; }
   .btn-follow:hover { transform:translateY(-1px); box-shadow:0 0 26px rgba(56,189,248,0.4); }
+  .lang-switcher { display:inline-flex; align-items:center; gap:4px; padding:4px; border-radius:999px; border:1px solid var(--line-soft); background:rgba(17,24,39,0.5); }
+  .lang-pill { appearance:none; border:0; background:transparent; color:var(--ink-soft); font-family:inherit; font-size:13px; font-weight:600; letter-spacing:0.02em; padding:7px 14px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:color .2s, background .2s, box-shadow .2s; }
+  .lang-pill:hover { color:var(--ink); }
+  .lang-pill.is-active { background:linear-gradient(135deg,var(--coral),var(--cyan)); color:#0B0F19; box-shadow:0 0 14px rgba(255,77,109,0.28); }
   .hero { padding:72px 0 40px; position:relative; }
   .hero::before { content:""; position:absolute; inset:-120px -200px auto -200px; height:420px; background:radial-gradient(60% 100% at 20% 0%, rgba(56,189,248,0.14), transparent 60%), radial-gradient(50% 90% at 80% 0%, rgba(255,77,109,0.12), transparent 60%), radial-gradient(40% 80% at 55% 0%, rgba(0,245,212,0.08), transparent 60%); pointer-events:none; }
   .hero-inner { position:relative; z-index:1; }
@@ -133,16 +137,30 @@
   @media (max-width:900px) {
     .metrics { grid-template-columns:repeat(2,1fr); }
     .listen { grid-template-columns:1fr; }
-    .nav-links .nav-link { display:none; }
   }
-  @media (max-width:640px) {
+  @media (max-width:768px) {
+    html, body { overflow-x:hidden; }
+    .container { padding:0 16px; }
+    .nav { flex-wrap:wrap; justify-content:space-between; row-gap:10px; padding:12px 0; }
+    .brand { order:1; }
+    .brand-text { display:none; }
+    .lang-switcher { order:2; display:flex; flex-wrap:wrap; justify-content:flex-end; }
+    .lang-pill { min-height:44px; padding:0 12px; font-size:12px; }
+    .nav-links { order:3; flex:1 1 100%; margin-left:0; overflow-x:auto; flex-wrap:nowrap; gap:8px; padding:2px 0 6px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+    .nav-links::-webkit-scrollbar { display:none; }
+    .nav-links .nav-link { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-height:44px; padding:0 15px; border-radius:999px; border:1px solid var(--line-soft); background:rgba(17,24,39,0.6); color:var(--ink); white-space:nowrap; }
+    .nav-links .btn-follow { flex:0 0 auto; min-height:44px; white-space:nowrap; }
+    .hero { padding:40px 0 20px; }
+    .hero h1 { font-size:clamp(28px,8.5vw,38px); }
+    .metrics { grid-template-columns:repeat(2,1fr); gap:12px; }
+    .metric { padding:20px 16px; }
     .grid { grid-template-columns:1fr; }
-    .metrics { grid-template-columns:1fr; }
-    .hero { padding:48px 0 24px; }
-    .nav { padding:12px 0; }
-    .brand-sub { display:none; }
-    .card { padding:22px; }
-    .listen { padding:20px; }
+    .section { padding:48px 0 4px; }
+    .card { padding:20px; }
+    .listen { padding:18px; }
+    .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    .media img { width:100%; height:auto; }
+    .filter-btn, .btn, .card-link { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
   }
 </style>
 </head>
@@ -158,45 +176,51 @@
       </span>
     </a>
     <nav class="nav-links">
-      <a class="nav-link" href="#data">Data Analytics</a>
-      <a class="nav-link" href="#blog">Acoustic Blog</a>
-      <a class="nav-link ext" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Original Music</a>
-      <a class="btn-follow" href="https://x.com/JPopMetrics" target="_blank" rel="noopener noreferrer">Follow @JPopMetrics</a>
+      <a class="nav-link" href="#data" data-i18n="data_analytics">Data Analytics</a>
+      <a class="nav-link" href="#blog" data-i18n="acoustic_blog">Acoustic Blog</a>
+      <a class="nav-link ext" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer" data-i18n="nav_music">Original Music</a>
+      <a class="btn-follow" href="https://x.com/JPopMetrics" target="_blank" rel="noopener noreferrer" data-i18n="nav_follow">Follow @JPopMetrics</a>
     </nav>
+    <div class="lang-switcher" role="group" aria-label="Language">
+      <button type="button" class="lang-pill" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" class="lang-pill" data-lang="zh" aria-pressed="false">繁體中文</button>
+      <button type="button" class="lang-pill" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-pill" data-lang="pt" aria-pressed="false">Português</button>
+    </div>
   </div>
 </header>
 <main class="container">
 
   <section class="hero">
     <div class="hero-inner">
-      <span class="eyebrow">Global Anime &amp; J-POP Streaming Data</span>
-      <h1>Decoding How <em>Anime OSTs &amp; J-POP</em> Conquer Global Streaming Charts</h1>
-      <p class="subtitle">Data-driven intelligence on the songs, structures, and sound design behind anime's global streaming takeover — paired with first-principles acoustic breakdowns from a working creator.</p>
+      <span class="eyebrow" data-i18n="hero_eyebrow">Global Anime &amp; J-POP Streaming Data</span>
+      <h1><span data-i18n="hero_title_a">Decoding How </span><em data-i18n="hero_title_em">Anime OSTs &amp; J-POP</em><span data-i18n="hero_title_b"> Conquer Global Streaming Charts</span></h1>
+      <p class="subtitle" data-i18n="hero_subtitle">Data-driven intelligence on the songs, structures, and sound design behind anime's global streaming takeover — paired with first-principles acoustic breakdowns from a working creator.</p>
       <div class="hero-actions">
-        <a class="btn btn-coral" href="#data">Explore the Data</a>
-        <a class="btn btn-ghost" href="#blog">Read the Acoustic Blog</a>
+        <a class="btn btn-coral" href="#data" data-i18n="hero_cta_data">Explore the Data</a>
+        <a class="btn btn-ghost" href="#blog" data-i18n="hero_cta_blog">Read the Acoustic Blog</a>
       </div>
     </div>
     <div class="metrics">
       <div class="metric">
         <div class="metric-value coral">13.7×</div>
-        <div class="metric-label">Faster to 100M</div>
-        <p class="metric-desc">Anime OSTs now cross 100M Spotify plays up to 13.7× faster than the 2019 Gurenge baseline (480d → 35d).</p>
+        <div class="metric-label" data-i18n="kpi1_label">Faster to 100M</div>
+        <p class="metric-desc" data-i18n="kpi1_desc">Anime OSTs now cross 100M Spotify plays up to 13.7× faster than the 2019 Gurenge baseline (480d → 35d).</p>
       </div>
       <div class="metric">
         <div class="metric-value blue">65–82%</div>
-        <div class="metric-label">Overseas Stream Share</div>
-        <p class="metric-desc">Japan-born hits are now majority-streamed outside Japan — a structural shift in global demand.</p>
+        <div class="metric-label" data-i18n="kpi2_label">Overseas Stream Share</div>
+        <p class="metric-desc" data-i18n="kpi2_desc">Japan-born hits are now majority-streamed outside Japan — a structural shift in global demand.</p>
       </div>
       <div class="metric">
-        <div class="metric-value cyan">&lt; 15 Sec</div>
-        <div class="metric-label">Chorus Entry Benchmark</div>
-        <p class="metric-desc">Top-charting anime hooks land the chorus inside the first 15 seconds to clear modern skip thresholds.</p>
+        <div class="metric-value cyan" data-i18n="kpi3_value">&lt; 15 Sec</div>
+        <div class="metric-label" data-i18n="kpi3_label">Chorus Entry Benchmark</div>
+        <p class="metric-desc" data-i18n="kpi3_desc">Top-charting anime hooks land the chorus inside the first 15 seconds to clear modern skip thresholds.</p>
       </div>
       <div class="metric">
-        <div class="metric-value coral">Phase 2</div>
-        <div class="metric-label">YouTube Lab</div>
-        <p class="metric-desc">Animetrics Video Essays — a dedicated data-viz lab, fully independent from all existing channels.</p>
+        <div class="metric-value coral" data-i18n="kpi4_value">Phase 2</div>
+        <div class="metric-label" data-i18n="kpi4_label">YouTube Lab</div>
+        <p class="metric-desc" data-i18n="kpi4_desc">Animetrics Video Essays — a dedicated data-viz lab, fully independent from all existing channels.</p>
       </div>
     </div>
   </section>
@@ -204,10 +228,10 @@
   <section class="section" id="listen">
     <div class="listen">
       <div class="listen-copy">
-        <span class="eyebrow">Curated · 80/20</span>
-        <h3>Animetrics 80/20 Playlist</h3>
-        <p>The 20% of anime OSTs &amp; J-POP tracks driving 80% of the global conversation — a living Spotify playlist synced to the data below.</p>
-        <a class="btn btn-coral" href="https://open.spotify.com/artist/5poANKBljVxYndPxYXeN4n" target="_blank" rel="noopener noreferrer">Open Artist on Spotify ↗</a>
+        <span class="eyebrow" data-i18n="playlist_eyebrow">Curated · 80/20</span>
+        <h3 data-i18n="playlist_h3">Animetrics 80/20 Playlist</h3>
+        <p data-i18n="playlist_desc">The 20% of anime OSTs &amp; J-POP tracks driving 80% of the global conversation — a living Spotify playlist synced to the data below.</p>
+        <a class="btn btn-coral" href="https://open.spotify.com/artist/5poANKBljVxYndPxYXeN4n" target="_blank" rel="noopener noreferrer" data-i18n="playlist_cta">Open Artist on Spotify ↗</a>
       </div>
       <div class="spotify-frame">
         <iframe src="https://open.spotify.com/embed/playlist/5NTYMw0E3vs5pAqzSuJ8Ra?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowtransparency="true" allow="encrypted-media" loading="lazy" title="Animetrics 80/20 curated Spotify playlist"></iframe>
@@ -216,44 +240,44 @@
   </section>
   <section class="section" id="data">
     <div class="section-head">
-      <span class="eyebrow">Data Analytics</span>
-      <h2>Insights &amp; Reports</h2>
-      <p class="sub">Every number below is traced to first-party official charts — Spotify Charts, Billboard Japan, Oricon, and YouTube Music Charts. Filter by track.</p>
+      <span class="eyebrow" data-i18n="data_analytics">Data Analytics</span>
+      <h2 data-i18n="data_h2">Insights &amp; Reports</h2>
+      <p class="sub" data-i18n="data_sub">Every number below is traced to first-party official charts — Spotify Charts, Billboard Japan, Oricon, and YouTube Music Charts. Filter by track.</p>
     </div>
     <div class="filterbar" role="group" aria-label="Filter insights">
-      <button class="filter-btn active" data-filter="all" type="button">All Insights</button>
-      <button class="filter-btn" data-filter="data" type="button">Global vs. Japan Data</button>
-      <button class="filter-btn" data-filter="blog" type="button">Acoustic Blog</button>
+      <button class="filter-btn active" data-filter="all" type="button" data-i18n="filter_all">All Insights</button>
+      <button class="filter-btn" data-filter="data" type="button" data-i18n="filter_data">Global vs. Japan Data</button>
+      <button class="filter-btn" data-filter="blog" type="button" data-i18n="acoustic_blog">Acoustic Blog</button>
     </div>
     <div class="grid">
       <article class="card feature filterable" data-category="data">
         <div class="card-top">
-          <span class="badge data">Flagship Report</span>
-          <span class="meta">Spotify Charts · Updated</span>
+          <span class="badge data" data-i18n="report01_badge">Flagship Report</span>
+          <span class="meta">Spotify Charts · <span data-i18n="meta_updated">Updated</span></span>
         </div>
-        <h3>The 100M Spotify Club: How Anime OSTs Compressed Breakout Speed by 13×</h3>
-        <p>From Gurenge's ~480-day climb in 2019 to Idol's 35-day sprint, anime soundtracks have rewritten the physics of global breakout velocity.</p>
+        <h3 data-i18n="report01_h3">The 100M Spotify Club: How Anime OSTs Compressed Breakout Speed by 13×</h3>
+        <p data-i18n="report01_p">From Gurenge's ~480-day climb in 2019 to Idol's 35-day sprint, anime soundtracks have rewritten the physics of global breakout velocity.</p>
         <!-- 16:9 media slot: swap the <img> below for a YouTube 16:9 <iframe> to publish the video essay -->
         <div class="media">
-          <span class="media-tag">16:9 · YouTube-ready</span>
+          <span class="media-tag">16:9 · <span data-i18n="media_youtube_ready">YouTube-ready</span></span>
           <img src="chart-100m-club.png" alt="The 100M Spotify Club — anime OST breakout speed comparison" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
           <div class="media-fallback" style="display:none;">
             <span class="icon">📈</span>
-            <span>chart-100m-club.png — drop the 16:9 chart into this folder, or swap in a YouTube embed.</span>
+            <span data-i18n="report01_fallback">chart-100m-club.png — drop the 16:9 chart into this folder, or swap in a YouTube embed.</span>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>#</th><th>Track</th><th>Days to 100M</th><th>Speed vs. Gurenge</th></tr>
+              <tr><th>#</th><th data-i18n="report01_th_track">Track</th><th data-i18n="report01_th_days">Days to 100M</th><th data-i18n="report01_th_speed">Speed vs. Gurenge</th></tr>
             </thead>
             <tbody>
-              <tr><td>01</td><td><span class="track-name">Idol</span> — YOASOBI<span class="jp">アイドル · 【推しの子】</span></td><td class="days">35 days</td><td class="speed">13.7×</td></tr>
-              <tr><td>02</td><td><span class="track-name">Bling-Bang-Bang-Born</span> — Creepy Nuts<span class="jp">ブリン・バン・バン・ボーン · マッシュル</span></td><td class="days">39 days</td><td class="speed">12.3×</td></tr>
-              <tr><td>03</td><td><span class="track-name">KICK BACK</span> — Kenshi Yonezu<span class="jp">キックバック · チェンソーマン</span></td><td class="days">67 days</td><td class="speed">7.2×</td></tr>
-              <tr><td>04</td><td><span class="track-name">Kaikai Kitan</span> — Eve<span class="jp">廻廻奇譚 · 呪術廻戦</span></td><td class="days">~215 days</td><td class="speed">2.2×</td></tr>
-              <tr><td>05</td><td><span class="track-name">Yoru ni Kakeru</span> — YOASOBI<span class="jp">夜に駆ける</span></td><td class="days">~280 days</td><td class="speed">1.7×</td></tr>
-              <tr><td>06</td><td><span class="track-name">Gurenge</span> — LiSA<span class="jp">紅蓮華 · 鬼滅の刃</span></td><td class="days">~480 days</td><td class="speed">1.0× baseline</td></tr>
+              <tr><td>01</td><td><span class="track-name">Idol</span> — YOASOBI<span class="jp">アイドル · 【推しの子】</span></td><td class="days">35 <span data-i18n="unit_days">days</span></td><td class="speed">13.7×</td></tr>
+              <tr><td>02</td><td><span class="track-name">Bling-Bang-Bang-Born</span> — Creepy Nuts<span class="jp">ブリン・バン・バン・ボーン · マッシュル</span></td><td class="days">39 <span data-i18n="unit_days">days</span></td><td class="speed">12.3×</td></tr>
+              <tr><td>03</td><td><span class="track-name">KICK BACK</span> — Kenshi Yonezu<span class="jp">キックバック · チェンソーマン</span></td><td class="days">67 <span data-i18n="unit_days">days</span></td><td class="speed">7.2×</td></tr>
+              <tr><td>04</td><td><span class="track-name">Kaikai Kitan</span> — Eve<span class="jp">廻廻奇譚 · 呪術廻戦</span></td><td class="days">~215 <span data-i18n="unit_days">days</span></td><td class="speed">2.2×</td></tr>
+              <tr><td>05</td><td><span class="track-name">Yoru ni Kakeru</span> — YOASOBI<span class="jp">夜に駆ける</span></td><td class="days">~280 <span data-i18n="unit_days">days</span></td><td class="speed">1.7×</td></tr>
+              <tr><td>06</td><td><span class="track-name">Gurenge</span> — LiSA<span class="jp">紅蓮華 · 鬼滅の刃</span></td><td class="days">~480 <span data-i18n="unit_days">days</span></td><td class="speed">1.0× <span data-i18n="unit_baseline">baseline</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -261,40 +285,40 @@
 
       <article class="card feature filterable" data-category="data">
         <div class="card-top">
-          <span class="badge data">Report #02</span>
-          <span class="meta">Billboard JAPAN · 2025 Year-End Charts</span>
+          <span class="badge data" data-i18n="report02_badge">Report #02</span>
+          <span class="meta">Billboard JAPAN · <span data-i18n="report02_meta_year">2025 Year-End Charts</span></span>
         </div>
-        <h3>Japan Domestic #1 vs. Global #1: The 2025 Chart Divergence</h3>
-        <p>Global Japan Songs Excl. Japan and the domestic Hot 100 are increasingly two different games. Otonoke tops the global chart but only reaches #16 at home; Bling-Bang-Bang-Born sits #2 globally vs. #19 domestically; TOKYO DRIFT is a global #3 with no domestic rank — while domestic #1 Lilac barely registers abroad. IRIS OUT is the rare track holding #4 on both charts.</p>
+        <h3 data-i18n="report02_h3">Japan Domestic #1 vs. Global #1: The 2025 Chart Divergence</h3>
+        <p data-i18n="report02_p">Global Japan Songs Excl. Japan and the domestic Hot 100 are increasingly two different games. Otonoke tops the global chart but only reaches #16 at home; Bling-Bang-Bang-Born sits #2 globally vs. #19 domestically; TOKYO DRIFT is a global #3 with no domestic rank — while domestic #1 Lilac barely registers abroad. IRIS OUT is the rare track holding #4 on both charts.</p>
         <!-- 16:9 media slot -->
         <div class="media">
           <span class="media-tag">16:9 · 2880×1620</span>
           <img src="chart-post02-global-vs-japan.png" alt="Japan Domestic #1 vs. Global #1 — the 2025 chart divergence" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
           <div class="media-fallback" style="display:none;">
             <span class="icon">📊</span>
-            <span>chart-post02-global-vs-japan.png — drop the 16:9 chart into this folder.</span>
+            <span data-i18n="report02_fallback">chart-post02-global-vs-japan.png — drop the 16:9 chart into this folder.</span>
           </div>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Global Excl. Japan — Top 4</th><th>Japan Hot 100 (Domestic) — Top 4</th></tr>
+              <tr><th data-i18n="report02_th_global">Global Excl. Japan — Top 4</th><th data-i18n="report02_th_japan">Japan Hot 100 (Domestic) — Top 4</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td><span class="track-name">#1 Otonoke</span><span class="jp">→ Japan #16</span></td>
+                <td><span class="track-name">#1 Otonoke</span><span class="jp" data-i18n="r02_r1_jp">→ Japan #16</span></td>
                 <td><span class="track-name">#1 Lilac</span></td>
               </tr>
               <tr>
-                <td><span class="track-name">#2 Bling-Bang-Bang-Born</span><span class="jp">→ Japan #19</span></td>
+                <td><span class="track-name">#2 Bling-Bang-Bang-Born</span><span class="jp" data-i18n="r02_r2_jp">→ Japan #19</span></td>
                 <td><span class="track-name">#2 Darling</span></td>
               </tr>
               <tr>
-                <td><span class="track-name">#3 TOKYO DRIFT</span><span class="jp">→ Unranked in Japan</span></td>
+                <td><span class="track-name">#3 TOKYO DRIFT</span><span class="jp" data-i18n="r02_r3_jp">→ Unranked in Japan</span></td>
                 <td><span class="track-name">#3 APT.</span></td>
               </tr>
               <tr>
-                <td><span class="track-name">#4 IRIS OUT</span><span class="jp">→ Japan #4 (parity)</span></td>
+                <td><span class="track-name">#4 IRIS OUT</span><span class="jp" data-i18n="r02_r4_jp">→ Japan #4 (parity)</span></td>
                 <td><span class="track-name">#4 IRIS OUT</span></td>
               </tr>
             </tbody>
@@ -305,26 +329,26 @@
   </section>
   <section class="section" id="blog">
     <div class="section-head">
-      <span class="eyebrow">Acoustic Blog</span>
-      <h2>Creator Breakdowns</h2>
-      <p class="sub">First-principles acoustic teardowns of the songs — including original singles streaming on the artist page.</p>
+      <span class="eyebrow" data-i18n="acoustic_blog">Acoustic Blog</span>
+      <h2 data-i18n="blog_h2">Creator Breakdowns</h2>
+      <p class="sub" data-i18n="blog_sub">First-principles acoustic teardowns of the songs — including original singles streaming on the artist page.</p>
     </div>
     <div class="grid">
       <article class="card filterable" data-category="blog">
-        <div class="card-top"><span class="badge blog">Acoustic Blog</span></div>
-        <h3>The Acoustic Anatomy of 《残りの命を君に》</h3>
-        <p class="meta">Sound design · First principles</p>
-        <p>How silence, stereo width, and a restrained low-end build a pocket for the vocal — a creator-side teardown of the original single 《残りの命を君に》, now streaming on the artist page.</p>
-        <div class="chip"><span>残りの命を君に</span><span>vocal space</span></div>
-        <a class="card-link" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Stream on music.shiratoriasahi.com ↗</a>
+        <div class="card-top"><span class="badge blog" data-i18n="acoustic_blog">Acoustic Blog</span></div>
+        <h3 data-i18n="blog1_h3">The Acoustic Anatomy of 《残りの命を君に》</h3>
+        <p class="meta" data-i18n="blog1_meta">Sound design · First principles</p>
+        <p data-i18n="blog1_p">How silence, stereo width, and a restrained low-end build a pocket for the vocal — a creator-side teardown of the original single 《残りの命を君に》, now streaming on the artist page.</p>
+        <div class="chip"><span>残りの命を君に</span><span data-i18n="blog1_chip_vocal">vocal space</span></div>
+        <a class="card-link" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer" data-i18n="blog_cta">Stream on music.shiratoriasahi.com ↗</a>
       </article>
       <article class="card filterable" data-category="blog">
-        <div class="card-top"><span class="badge blog">Acoustic Blog</span></div>
-        <h3>《One Day Two Days》 &amp; 《二人だけの地図》: Two Maps of Melodic Minimalism</h3>
-        <p class="meta">Arrangement · Hook design</p>
-        <p>Two originals, two opposite approaches to a hook — sparse drums versus a widening harmony map — analyzed against the &lt; 15 Sec chorus benchmark.</p>
+        <div class="card-top"><span class="badge blog" data-i18n="acoustic_blog">Acoustic Blog</span></div>
+        <h3 data-i18n="blog2_h3">《One Day Two Days》 &amp; 《二人だけの地図》: Two Maps of Melodic Minimalism</h3>
+        <p class="meta" data-i18n="blog2_meta">Arrangement · Hook design</p>
+        <p data-i18n="blog2_p">Two originals, two opposite approaches to a hook — sparse drums versus a widening harmony map — analyzed against the &lt; 15 Sec chorus benchmark.</p>
         <div class="chip"><span>One Day Two Days</span><span>二人だけの地図</span></div>
-        <a class="card-link" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Stream on music.shiratoriasahi.com ↗</a>
+        <a class="card-link" href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer" data-i18n="blog_cta">Stream on music.shiratoriasahi.com ↗</a>
       </article>
     </div>
   </section>
@@ -338,14 +362,14 @@
       <span class="brand-name">Animetrics<span class="accent">.</span> by Shiratori Asahi</span>
     </div>
     <div class="footer-sources">
-      <strong>Official data sources:</strong> Spotify Charts · Billboard Japan (Hot 100 / Global Japan Songs Excl. Japan) · Oricon Weekly Streaming Rankings · YouTube Music Charts
+      <strong data-i18n="footer_sources_label">Official data sources:</strong> Spotify Charts · Billboard Japan (Hot 100 / Global Japan Songs Excl. Japan) · Oricon Weekly Streaming Rankings · YouTube Music Charts
     </div>
     <div class="footer-meta">
-      <span class="location-tag">Location: Global Archives</span>
+      <span class="location-tag" data-i18n="location_tag">Location: Global Archives</span>
       <span class="sep"></span>
       <span>© 2026 Animetrics by Shiratori Asahi</span>
       <a href="https://x.com/JPopMetrics" target="_blank" rel="noopener noreferrer">@JPopMetrics</a>
-      <a href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer">Original Music ↗</a>
+      <a href="https://music.shiratoriasahi.com" target="_blank" rel="noopener noreferrer"><span data-i18n="nav_music">Original Music</span> ↗</a>
     </div>
   </div>
 </footer>
@@ -364,6 +388,308 @@
       });
     });
   });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var I18N = {
+    en: {
+      data_analytics: "Data Analytics",
+      acoustic_blog: "Acoustic Blog",
+      nav_music: "Original Music",
+      nav_follow: "Follow @JPopMetrics",
+      hero_eyebrow: "Global Anime & J-POP Streaming Data",
+      hero_title_a: "Decoding How ",
+      hero_title_em: "Anime OSTs & J-POP",
+      hero_title_b: " Conquer Global Streaming Charts",
+      hero_subtitle: "Data-driven intelligence on the songs, structures, and sound design behind anime's global streaming takeover — paired with first-principles acoustic breakdowns from a working creator.",
+      hero_cta_data: "Explore the Data",
+      hero_cta_blog: "Read the Acoustic Blog",
+      kpi1_label: "Faster to 100M",
+      kpi1_desc: "Anime OSTs now cross 100M Spotify plays up to 13.7× faster than the 2019 Gurenge baseline (480d → 35d).",
+      kpi2_label: "Overseas Stream Share",
+      kpi2_desc: "Japan-born hits are now majority-streamed outside Japan — a structural shift in global demand.",
+      kpi3_value: "< 15 Sec",
+      kpi3_label: "Chorus Entry Benchmark",
+      kpi3_desc: "Top-charting anime hooks land the chorus inside the first 15 seconds to clear modern skip thresholds.",
+      kpi4_value: "Phase 2",
+      kpi4_label: "YouTube Lab",
+      kpi4_desc: "Animetrics Video Essays — a dedicated data-viz lab, fully independent from all existing channels.",
+      playlist_eyebrow: "Curated · 80/20",
+      playlist_h3: "Animetrics 80/20 Playlist",
+      playlist_desc: "The 20% of anime OSTs & J-POP tracks driving 80% of the global conversation — a living Spotify playlist synced to the data below.",
+      playlist_cta: "Open Artist on Spotify ↗",
+      data_h2: "Insights & Reports",
+      data_sub: "Every number below is traced to first-party official charts — Spotify Charts, Billboard Japan, Oricon, and YouTube Music Charts. Filter by track.",
+      filter_all: "All Insights",
+      filter_data: "Global vs. Japan Data",
+      report01_badge: "Flagship Report",
+      meta_updated: "Updated",
+      report01_h3: "The 100M Spotify Club: How Anime OSTs Compressed Breakout Speed by 13×",
+      report01_p: "From Gurenge's ~480-day climb in 2019 to Idol's 35-day sprint, anime soundtracks have rewritten the physics of global breakout velocity.",
+      media_youtube_ready: "YouTube-ready",
+      report01_fallback: "chart-100m-club.png — drop the 16:9 chart into this folder, or swap in a YouTube embed.",
+      report01_th_track: "Track",
+      report01_th_days: "Days to 100M",
+      report01_th_speed: "Speed vs. Gurenge",
+      unit_days: "days",
+      unit_baseline: "baseline",
+      report02_badge: "Report #02",
+      report02_meta_year: "2025 Year-End Charts",
+      report02_h3: "Japan Domestic #1 vs. Global #1: The 2025 Chart Divergence",
+      report02_p: "Global Japan Songs Excl. Japan and the domestic Hot 100 are increasingly two different games. Otonoke tops the global chart but only reaches #16 at home; Bling-Bang-Bang-Born sits #2 globally vs. #19 domestically; TOKYO DRIFT is a global #3 with no domestic rank — while domestic #1 Lilac barely registers abroad. IRIS OUT is the rare track holding #4 on both charts.",
+      report02_fallback: "chart-post02-global-vs-japan.png — drop the 16:9 chart into this folder.",
+      report02_th_global: "Global Excl. Japan — Top 4",
+      report02_th_japan: "Japan Hot 100 (Domestic) — Top 4",
+      r02_r1_jp: "→ Japan #16",
+      r02_r2_jp: "→ Japan #19",
+      r02_r3_jp: "→ Unranked in Japan",
+      r02_r4_jp: "→ Japan #4 (parity)",
+      blog_h2: "Creator Breakdowns",
+      blog_sub: "First-principles acoustic teardowns of the songs — including original singles streaming on the artist page.",
+      blog1_h3: "The Acoustic Anatomy of 《残りの命を君に》",
+      blog1_meta: "Sound design · First principles",
+      blog1_p: "How silence, stereo width, and a restrained low-end build a pocket for the vocal — a creator-side teardown of the original single 《残りの命を君に》, now streaming on the artist page.",
+      blog1_chip_vocal: "vocal space",
+      blog_cta: "Stream on music.shiratoriasahi.com ↗",
+      blog2_h3: "《One Day Two Days》 & 《二人だけの地図》: Two Maps of Melodic Minimalism",
+      blog2_meta: "Arrangement · Hook design",
+      blog2_p: "Two originals, two opposite approaches to a hook — sparse drums versus a widening harmony map — analyzed against the < 15 Sec chorus benchmark.",
+      footer_sources_label: "Official data sources:",
+      location_tag: "Location: Global Archives"
+    },
+    ja: {
+      data_analytics: "データ分析",
+      acoustic_blog: "音響ブログ",
+      nav_music: "オリジナル楽曲",
+      nav_follow: "@JPopMetricsをフォロー",
+      hero_eyebrow: "グローバル・アニメ&J-POP配信データ",
+      hero_title_a: "",
+      hero_title_em: "アニメOSTとJ-POP",
+      hero_title_b: "が世界の配信チャートを制する仕組みを解読する",
+      hero_subtitle: "アニメが世界の配信を席巻する背景にある楽曲・構造・サウンドデザインをデータで読み解く——現役クリエイターによる第一原理の音響分解とあわせて。",
+      hero_cta_data: "データを見る",
+      hero_cta_blog: "音響ブログを読む",
+      kpi1_label: "1億回到達の高速化",
+      kpi1_desc: "アニメOSTは現在、2019年の『紅蓮華』基準（480日→35日）と比べ、最大13.7倍速くSpotifyで1億回再生を突破する。",
+      kpi2_label: "海外ストリーム比率",
+      kpi2_desc: "日本発のヒット曲は現在、国外での再生が過半を占める——グローバル需要の構造的変化。",
+      kpi3_value: "15秒未満",
+      kpi3_label: "サビ到達の基準",
+      kpi3_desc: "チャート上位のアニメのフックは、現代のスキップ基準をクリアするため、最初の15秒以内にサビへ到達する。",
+      kpi4_value: "フェーズ2",
+      kpi4_label: "YouTubeラボ",
+      kpi4_desc: "Animetrics動画エッセイ——既存の全チャンネルから完全に独立した、データ可視化専門ラボ。",
+      playlist_eyebrow: "キュレーション · 80/20",
+      playlist_h3: "Animetrics 80/20プレイリスト",
+      playlist_desc: "世界の話題の80%を牽引する、アニメOST&J-POPの上位20%——下記のデータと連動する生きたSpotifyプレイリスト。",
+      playlist_cta: "Spotifyでアーティストを開く ↗",
+      data_h2: "インサイト&レポート",
+      data_sub: "以下の数値はすべて一次情報の公式チャート——Spotify Charts、Billboard Japan、Oricon、YouTube Music Chartsに基づく。曲別に絞り込める。",
+      filter_all: "すべてのインサイト",
+      filter_data: "グローバル vs 日本データ",
+      report01_badge: "旗艦レポート",
+      meta_updated: "更新済み",
+      report01_h3: "Spotify 1億回クラブ：アニメOSTはいかにブレイク速度を13倍に圧縮したか",
+      report01_p: "2019年の『紅蓮華』の約480日の上昇から、『アイドル』の35日の疾走まで——アニメサウンドトラックはグローバルなブレイク速度の物理法則を塗り替えた。",
+      media_youtube_ready: "YouTube対応",
+      report01_fallback: "chart-100m-club.png — 16:9のチャートをこのフォルダに置くか、YouTube埋め込みに差し替えてください。",
+      report01_th_track: "楽曲",
+      report01_th_days: "1億回までの日数",
+      report01_th_speed: "紅蓮華比の速度",
+      unit_days: "日",
+      unit_baseline: "基準",
+      report02_badge: "レポート #02",
+      report02_meta_year: "2025年年間チャート",
+      report02_h3: "国内1位 vs グローバル1位：2025年のチャート乖離",
+      report02_p: "「Global Japan Songs Excl. Japan」と国内Hot 100は、ますます別物のゲームになりつつある。Otonokeはグローバルで首位でも国内は16位。Bling-Bang-Bang-Bornはグローバル2位に対し国内19位。TOKYO DRIFTはグローバル3位で国内圏外——一方、国内1位のLilacは海外ではほぼ圏外。IRIS OUTは両チャートで4位を維持する稀有な楽曲だ。",
+      report02_fallback: "chart-post02-global-vs-japan.png — 16:9のチャートをこのフォルダに置いてください。",
+      report02_th_global: "Global Excl. Japan — 上位4曲",
+      report02_th_japan: "Japan Hot 100（国内）— 上位4曲",
+      r02_r1_jp: "→ 日本 16位",
+      r02_r2_jp: "→ 日本 19位",
+      r02_r3_jp: "→ 日本では圏外",
+      r02_r4_jp: "→ 日本 4位（一致）",
+      blog_h2: "クリエイターによる解析",
+      blog_sub: "楽曲の第一原理に基づく音響分解——アーティストページで配信中のオリジナルシングルも含む。",
+      blog1_h3: "《残りの命を君に》の音響解剖",
+      blog1_meta: "サウンドデザイン · 第一原理",
+      blog1_p: "静寂、ステレオ幅、抑えた低域がいかにボーカルの居場所をつくるか——アーティストページで配信中のオリジナルシングル《残りの命を君に》のクリエイター目線の分解。",
+      blog1_chip_vocal: "ボーカル空間",
+      blog_cta: "music.shiratoriasahi.comで聴く ↗",
+      blog2_h3: "《One Day Two Days》と《二人だけの地図》：旋律的ミニマリズムの二つの地図",
+      blog2_meta: "アレンジ · フック設計",
+      blog2_p: "2つのオリジナル曲、フックへの正反対のアプローチ——隙間のあるドラムと広がるハーモニーの地図——を「15秒未満のサビ」基準で分析する。",
+      footer_sources_label: "公式データソース：",
+      location_tag: "所在地：グローバルアーカイブ"
+    },
+    zh: {
+      data_analytics: "數據分析",
+      acoustic_blog: "聲學部落格",
+      nav_music: "原創音樂",
+      nav_follow: "追蹤 @JPopMetrics",
+      hero_eyebrow: "全球動漫與 J-POP 串流數據",
+      hero_title_a: "解碼 ",
+      hero_title_em: "動漫原聲帶與 J-POP",
+      hero_title_b: " 如何征服全球串流排行榜",
+      hero_subtitle: "以數據驅動的洞察，剖析動漫席捲全球串流背後的歌曲、結構與聲音設計——並搭配現役創作者的第一性原理聲學拆解。",
+      hero_cta_data: "探索數據",
+      hero_cta_blog: "閱讀聲學部落格",
+      kpi1_label: "更快突破一億",
+      kpi1_desc: "動漫原聲帶如今突破 Spotify 一億次播放的速度，比 2019 年《紅蓮華》基準（480 天 → 35 天）快了多達 13.7 倍。",
+      kpi2_label: "海外串流佔比",
+      kpi2_desc: "日本出身的熱門歌曲如今大部分串流來自日本以外——全球需求的結構性轉變。",
+      kpi3_value: "少於 15 秒",
+      kpi3_label: "副歌進入基準",
+      kpi3_desc: "排行榜頂尖的動漫副歌，在開頭 15 秒內就進入副歌，以跨越現代的跳過門檻。",
+      kpi4_value: "第二階段",
+      kpi4_label: "YouTube 實驗室",
+      kpi4_desc: "Animetrics 影片論文——完全獨立於所有現有頻道的數據視覺化實驗室。",
+      playlist_eyebrow: "策展 · 80/20",
+      playlist_h3: "Animetrics 80/20 歌單",
+      playlist_desc: "帶動 80% 全球討論的那 20% 動漫原聲帶與 J-POP 曲目——與下方數據同步的 Spotify 即時歌單。",
+      playlist_cta: "在 Spotify 開啟藝人 ↗",
+      data_h2: "洞察與報告",
+      data_sub: "下方每個數字都追溯至第一手官方榜單——Spotify Charts、Billboard Japan、Oricon 與 YouTube Music Charts。可依曲目篩選。",
+      filter_all: "所有洞察",
+      filter_data: "全球 vs 日本數據",
+      report01_badge: "旗艦報告",
+      meta_updated: "已更新",
+      report01_h3: "Spotify 一億俱樂部：動漫原聲帶如何將爆紅速度壓縮 13 倍",
+      report01_p: "從 2019 年《紅蓮華》約 480 天的爬升，到《アイドル》35 天的衝刺，動漫原聲帶改寫了全球爆紅速度的物理定律。",
+      media_youtube_ready: "YouTube 就緒",
+      report01_fallback: "chart-100m-club.png — 將 16:9 圖表放入此資料夾，或改為 YouTube 嵌入。",
+      report01_th_track: "曲目",
+      report01_th_days: "突破一億所需天數",
+      report01_th_speed: "相對於《紅蓮華》的速度",
+      unit_days: "天",
+      unit_baseline: "基準",
+      report02_badge: "報告 #02",
+      report02_meta_year: "2025 年度榜單",
+      report02_h3: "日本國內第一 vs 全球第一：2025 榜單分歧",
+      report02_p: "「Global Japan Songs Excl. Japan」與日本國內 Hot 100 日益成為兩場不同遊戲。Otonoke 全球奪冠，國內卻僅第 16 名；Bling-Bang-Bang-Born 全球第 2、國內第 19；TOKYO DRIFT 全球第 3 卻未進國內榜——而國內第 1 的 Lilac 在海外幾乎無聲。IRIS OUT 是罕見同時穩居兩榜第 4 的歌曲。",
+      report02_fallback: "chart-post02-global-vs-japan.png — 將 16:9 圖表放入此資料夾。",
+      report02_th_global: "Global Excl. Japan — 前四名",
+      report02_th_japan: "Japan Hot 100（國內）— 前四名",
+      r02_r1_jp: "→ 日本第 16 名",
+      r02_r2_jp: "→ 日本第 19 名",
+      r02_r3_jp: "→ 日本未上榜",
+      r02_r4_jp: "→ 日本第 4 名（一致）",
+      blog_h2: "創作者拆解",
+      blog_sub: "從第一性原理出發的歌曲聲學拆解——包括在藝人頁面上串流中的原創單曲。",
+      blog1_h3: "《残りの命を君に》的聲學解剖",
+      blog1_meta: "聲音設計 · 第一性原理",
+      blog1_p: "寂靜、立體聲寬度與克制的低頻，如何為人聲騰出空間——對正在藝人頁面串流的原創單曲《残りの命を君に》的創作者視角拆解。",
+      blog1_chip_vocal: "人聲空間",
+      blog_cta: "在 music.shiratoriasahi.com 串流 ↗",
+      blog2_h3: "《One Day Two Days》與《二人だけの地図》：旋律極簡主義的兩張地圖",
+      blog2_meta: "編曲 · 副歌設計",
+      blog2_p: "兩首原創、兩種對立的副歌處理——稀疏鼓點對上不斷擴張的和聲地圖——以「少於 15 秒進入副歌」基準加以分析。",
+      footer_sources_label: "官方數據來源：",
+      location_tag: "位置：全球檔案庫"
+    },
+    pt: {
+      data_analytics: "Análise de dados",
+      acoustic_blog: "Blogue acústico",
+      nav_music: "Música original",
+      nav_follow: "Seguir @JPopMetrics",
+      hero_eyebrow: "Dados de streaming de anime & J-POP a nível global",
+      hero_title_a: "Descobrir como ",
+      hero_title_em: "as bandas sonoras de anime e o J-POP",
+      hero_title_b: " conquistam os tops globais de streaming",
+      hero_subtitle: "Inteligência orientada por dados sobre as canções, as estruturas e o design de som por detrás da conquista global do streaming pelo anime — a par de análises acústicas de princípios fundamentais de um criador no ativo.",
+      hero_cta_data: "Explorar os dados",
+      hero_cta_blog: "Ler o blogue acústico",
+      kpi1_label: "Mais rápido até aos 100M",
+      kpi1_desc: "As bandas sonoras de anime cruzam agora os 100M de reproduções no Spotify até 13,7× mais depressa do que a referência de 2019, Gurenge (480 d → 35 d).",
+      kpi2_label: "Quota de streaming no estrangeiro",
+      kpi2_desc: "Os êxitos nascidos no Japão são agora maioritariamente reproduzidos fora do Japão — uma mudança estrutural na procura global.",
+      kpi3_value: "< 15 seg",
+      kpi3_label: "Referência de entrada no refrão",
+      kpi3_desc: "Os refrões das canções de anime no topo entram no refrão nos primeiros 15 segundos para superar os limiares modernos de salto.",
+      kpi4_value: "Fase 2",
+      kpi4_label: "Laboratório YouTube",
+      kpi4_desc: "Ensaios em vídeo Animetrics — um laboratório dedicado à visualização de dados, totalmente independente de todos os canais existentes.",
+      playlist_eyebrow: "Curadoria · 80/20",
+      playlist_h3: "Lista de reprodução Animetrics 80/20",
+      playlist_desc: "Os 20% de temas de anime e J-POP que geram 80% da conversa global — uma lista de reprodução Spotify viva, sincronizada com os dados abaixo.",
+      playlist_cta: "Abrir artista no Spotify ↗",
+      data_h2: "Insights e relatórios",
+      data_sub: "Todos os números abaixo provêm dos tops oficiais de primeira fonte — Spotify Charts, Billboard Japan, Oricon e YouTube Music Charts. Filtre por tema.",
+      filter_all: "Todos os insights",
+      filter_data: "Dados global vs. Japão",
+      report01_badge: "Relatório principal",
+      meta_updated: "Atualizado",
+      report01_h3: "O clube dos 100M no Spotify: como as bandas sonoras de anime comprimiram a velocidade de arranque em 13×",
+      report01_p: "Da subida de ~480 dias de Gurenge em 2019 ao sprint de 35 dias de Idol, as bandas sonoras de anime reescreveram a física da velocidade de arranque global.",
+      media_youtube_ready: "pronto para YouTube",
+      report01_fallback: "chart-100m-club.png — coloque o gráfico 16:9 nesta pasta ou substitua por uma incorporação do YouTube.",
+      report01_th_track: "Tema",
+      report01_th_days: "Dias até aos 100M",
+      report01_th_speed: "Velocidade vs. Gurenge",
+      unit_days: "dias",
+      unit_baseline: "base",
+      report02_badge: "Relatório #02",
+      report02_meta_year: "Tops anuais de 2025",
+      report02_h3: "N.º 1 doméstico do Japão vs. n.º 1 global: a divergência dos tops de 2025",
+      report02_p: "O «Global Japan Songs Excl. Japan» e o Hot 100 doméstico são cada vez mais dois jogos diferentes. Otonoke lidera o top global, mas só chega ao n.º 16 em casa; Bling-Bang-Bang-Born fica em n.º 2 no global contra o n.º 19 no doméstico; TOKYO DRIFT é n.º 3 global sem posição doméstica — enquanto o n.º 1 doméstico Lilac quase não aparece no estrangeiro. IRIS OUT é a rara faixa que mantém o n.º 4 em ambos os tops.",
+      report02_fallback: "chart-post02-global-vs-japan.png — coloque o gráfico 16:9 nesta pasta.",
+      report02_th_global: "Global Excl. Japan — Top 4",
+      report02_th_japan: "Japan Hot 100 (doméstico) — Top 4",
+      r02_r1_jp: "→ Japão n.º 16",
+      r02_r2_jp: "→ Japão n.º 19",
+      r02_r3_jp: "→ Sem posição no Japão",
+      r02_r4_jp: "→ Japão n.º 4 (paridade)",
+      blog_h2: "Análises do criador",
+      blog_sub: "Desmontagens acústicas das canções a partir de princípios fundamentais — incluindo os singles originais em streaming na página do artista.",
+      blog1_h3: "A anatomia acústica de 《残りの命を君に》",
+      blog1_meta: "Design de som · Princípios fundamentais",
+      blog1_p: "Como o silêncio, a largura estéreo e um grave contido criam espaço para a voz — uma desmontagem, do lado do criador, do single original 《残りの命を君に》, agora em streaming na página do artista.",
+      blog1_chip_vocal: "espaço vocal",
+      blog_cta: "Ouvir em music.shiratoriasahi.com ↗",
+      blog2_h3: "《One Day Two Days》 e 《二人だけの地図》: dois mapas de minimalismo melódico",
+      blog2_meta: "Arranjo · Design do refrão",
+      blog2_p: "Dois originais, duas abordagens opostas ao refrão — bateria espaçada contra um mapa harmónico que se alarga — analisados face à referência de refrão < 15 seg.",
+      footer_sources_label: "Fontes de dados oficiais:",
+      location_tag: "Localização: Arquivo global"
+    }
+  };
+  var LANGS = ['ja', 'zh', 'en', 'pt'];
+  var STORE_KEY = 'animetrics-lang';
+  var DEFAULT_LANG = 'en';
+  var pills = document.querySelectorAll('.lang-pill');
+
+  function currentLang() {
+    try {
+      var s = localStorage.getItem(STORE_KEY);
+      if (s && LANGS.indexOf(s) !== -1) { return s; }
+    } catch (e) {}
+    return DEFAULT_LANG;
+  }
+
+  function applyLang(lang) {
+    var copy = I18N[lang] || I18N[DEFAULT_LANG];
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (copy[key] !== undefined) { el.textContent = copy[key]; }
+    });
+    pills.forEach(function (pill) {
+      var active = pill.getAttribute('data-lang') === lang;
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    try { localStorage.setItem(STORE_KEY, lang); } catch (e) {}
+    document.documentElement.lang = (lang === 'zh') ? 'zh-Hant' : lang;
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      applyLang(pill.getAttribute('data-lang'));
+    });
+  });
+
+  applyLang(currentLang());
 })();
 </script>
 </body>
