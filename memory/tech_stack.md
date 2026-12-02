@@ -7,3 +7,4 @@
 - 外部接口：Spotify embed iframe（80/20 策展歌單）、Spotify 藝人主頁、music.shiratoriasahi.com、X @JPopMetrics
 - 響應式：Desktop 四欄指標 / 兩欄卡片，Tablet 兩欄，Mobile 單欄堆疊；表格 overflow-x 橫向捲動
 - 部署位置：主網域根目錄，用於解決 403 Forbidden（缺 index.html）
+- 圖表生成：Python 3 + matplotlib（generate_chart_post02.py），輸出原生 PNG（2880x1620，16:9），headless 模式不呼叫 plt.show()

@@ -8,6 +8,8 @@
 - 內容紅線：頁尾固定一級來源 Spotify Charts / Billboard Japan (Hot 100 / Global Japan Songs Excl. Japan) / Oricon Weekly Streaming Rankings / YouTube Music Charts。
 - 隱私紅線：全站僅標示「Location: Global Archives」，絕不顯示任何個人所在地、城市或地區。
 - 品牌隔離：絕不提及暗黑電子廠牌 KAGEZERO 或其曲目《ONI NO OTORI》。
+- Report #02（2025 榜單分歧）：Global Excl. Japan 前四（Otonoke/Bling-Bang-Bang-Born/TOKYO DRIFT/IRIS OUT）對照 Japan Hot 100 前四（Lilac/Darling/APT./IRIS OUT）；圖表 chart-post02-global-vs-japan.png 以 Python matplotlib 產生（2880x1620 原生 PNG，腳本不呼叫 plt.show 以利 headless）。
+- 圖表 v2 重構：generate_chart_post02.py 改採全圖座標 0~16 × 0~9（fig.add_axes([0,0,1,1])）繪製左右並排雙欄卡片；卡片文字一律靠左、以 renderer 量測文字寬度排多段樣式與右側圓角膠囊，杜絕歌名裁切／副標重疊／標題壓框。
 
 ## 歷史（已全面取代）
 - v1/v2 股票量化研究時代：@_shiratoriasahi、stock.shiratoriasahi.com 預熱卡、Research Principles、量化色板（朝陽金 #F5A623 / 翡翠綠 #12B886 / 極夜黑曜石 #050709）均已移除，不再使用。
