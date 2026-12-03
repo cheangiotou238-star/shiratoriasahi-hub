@@ -1,0 +1,18 @@
+# AI Agent Rules & Memory (Prevent public web exposure on Hostinger)
+.clinerules
+AGENTS.md
+GEMINI.md
+.agents/
+.agent/
+.antigravity/
+memory/
+
+# Disallow local Python / chart scripts from public deployment
+*.py
+__pycache__/
+
+# OS & Editor metadata
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
